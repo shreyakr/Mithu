@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.navigation.compose.rememberNavController
+import com.mithuseekho.navigation.MithuNavGraph
 import com.mithuseekho.ui.theme.MithuSeekhoTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -14,7 +16,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MithuSeekhoTheme {
-                // Navigation will be wired here in Task 10
+                val navController = rememberNavController()
+                MithuNavGraph(navController = navController)
             }
         }
     }
