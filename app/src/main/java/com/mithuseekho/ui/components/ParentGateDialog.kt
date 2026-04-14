@@ -68,10 +68,10 @@ fun ParentGateDialog(
     onSuccess: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    // Generate a random math question on first composition
-    val question = rememberSaveable {
-        generateMathQuestion()
-    }
+    // Generate a random math question on first composition.
+    // Uses `remember` (not `rememberSaveable`) because MathQuestion is not
+    // Parcelable; a regenerated question on config change is acceptable here.
+    val question = remember { generateMathQuestion() }
 
     var userInput by rememberSaveable { mutableStateOf("") }
     var attemptsRemaining by rememberSaveable { mutableIntStateOf(MAX_ATTEMPTS) }

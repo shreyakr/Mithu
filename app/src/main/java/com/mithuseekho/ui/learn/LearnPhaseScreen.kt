@@ -182,28 +182,17 @@ private fun WordCard(word: LessonWord, onTap: () -> Unit) {
                 ),
             contentAlignment = Alignment.Center
         ) {
-            val context = LocalContext.current
-            val drawableId = remember(word.imageResName) {
-                context.resources.getIdentifier(
-                    word.imageResName, "drawable", context.packageName
-                )
-            }
-            if (drawableId != 0) {
-                Image(
-                    painter = painterResource(id = drawableId),
-                    contentDescription = word.englishWord,
-                    modifier = Modifier.fillMaxSize(0.8f)
-                )
-            } else {
-                // Fallback to a solid color swatch derived from the word
-                val fallback = parseHexColor(word.colorHex) ?: CreamWhite
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize(0.8f)
-                        .clip(CardShape)
-                        .background(fallback)
-                )
-            }
+            // Render the color swatch directly from the word's hex value.
+            // The bundled `img_color_*.xml` assets are `<shape>` drawables which
+            // painterResource cannot load, and for the Colors lesson a pure
+            // color block is exactly the intended visual anyway.
+            val swatch = parseHexColor(word.colorHex) ?: CreamWhite
+            Box(
+                modifier = Modifier
+                    .fillMaxSize(0.8f)
+                    .clip(CardShape)
+                    .background(swatch)
+            )
         }
 
         Spacer(modifier = Modifier.height(28.dp))
