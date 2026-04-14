@@ -50,7 +50,7 @@ class SillyMithuMoments {
         if (remainingMoments.isEmpty()) {
             remainingMoments.addAll(allMoments.shuffled())
         }
-        return remainingMoments.removeFirst()
+        return remainingMoments.removeAt(0)
     }
 
     /**

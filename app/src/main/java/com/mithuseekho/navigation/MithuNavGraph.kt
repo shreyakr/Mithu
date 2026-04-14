@@ -20,6 +20,7 @@ import com.mithuseekho.domain.model.MithuMood
 import com.mithuseekho.ui.components.BouncyButton
 import com.mithuseekho.ui.components.MithuCharacter
 import com.mithuseekho.ui.home.HomeScreen
+import com.mithuseekho.ui.learn.LearnPhaseScreen
 import com.mithuseekho.ui.theme.CreamWhite
 import com.mithuseekho.ui.theme.MithuTypography
 
@@ -87,10 +88,8 @@ fun MithuNavGraph(
         ) { backStackEntry ->
             val lessonId = backStackEntry.arguments?.getString(ARG_LESSON_ID)
                 ?: return@composable
-            // Placeholder — will be implemented in Task 12
-            PlaceholderScreen(
-                title = "Learn: $lessonId",
-                onNext = {
+            LearnPhaseScreen(
+                onLearnPhaseComplete = {
                     navController.navigate(MithuRoutes.PracticePhase.createRoute(lessonId)) {
                         popUpTo(MithuRoutes.LearnPhase.route) { inclusive = true }
                     }
