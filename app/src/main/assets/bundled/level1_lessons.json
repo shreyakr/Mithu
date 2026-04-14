@@ -1,0 +1,98 @@
+{
+  "lessons": [
+    {
+      "id": "colors",
+      "titleHindi": "रंग",
+      "titleEnglish": "Colors",
+      "levelNumber": 1,
+      "orderInLevel": 0,
+      "stickerRewardId": "sticker_colors",
+      "iconResName": "ic_lesson_colors",
+      "gameTypes": ["I_SPY", "COLOR_SORT"],
+      "batches": [
+        {
+          "batchIndex": 0,
+          "words": [
+            {
+              "id": "color_red",
+              "hindiWord": "लाल",
+              "hindiTransliteration": "laal",
+              "englishWord": "Red",
+              "audioResName": "audio_laal",
+              "imageResName": "img_color_red",
+              "colorHex": "#FF0000"
+            },
+            {
+              "id": "color_blue",
+              "hindiWord": "नीला",
+              "hindiTransliteration": "neela",
+              "englishWord": "Blue",
+              "audioResName": "audio_neela",
+              "imageResName": "img_color_blue",
+              "colorHex": "#0000FF"
+            },
+            {
+              "id": "color_yellow",
+              "hindiWord": "पीला",
+              "hindiTransliteration": "peela",
+              "englishWord": "Yellow",
+              "audioResName": "audio_peela",
+              "imageResName": "img_color_yellow",
+              "colorHex": "#FFD700"
+            },
+            {
+              "id": "color_green",
+              "hindiWord": "हरा",
+              "hindiTransliteration": "hara",
+              "englishWord": "Green",
+              "audioResName": "audio_hara",
+              "imageResName": "img_color_green",
+              "colorHex": "#00AA00"
+            }
+          ]
+        },
+        {
+          "batchIndex": 1,
+          "words": [
+            {
+              "id": "color_orange",
+              "hindiWord": "नारंगी",
+              "hindiTransliteration": "narangi",
+              "englishWord": "Orange",
+              "audioResName": "audio_narangi",
+              "imageResName": "img_color_orange",
+              "colorHex": "#FF8C00"
+            },
+            {
+              "id": "color_purple",
+              "hindiWord": "बैंगनी",
+              "hindiTransliteration": "baingani",
+              "englishWord": "Purple",
+              "audioResName": "audio_baingani",
+              "imageResName": "img_color_purple",
+              "colorHex": "#800080"
+            },
+            {
+              "id": "color_pink",
+              "hindiWord": "गुलाबी",
+              "hindiTransliteration": "gulabi",
+              "englishWord": "Pink",
+              "audioResName": "audio_gulabi",
+              "imageResName": "img_color_pink",
+              "colorHex": "#FF69B4"
+            },
+            {
+              "id": "color_white",
+              "hindiWord": "सफ़ेद",
+              "hindiTransliteration": "safed",
+              "englishWord": "White",
+              "audioResName": "audio_safed",
+              "imageResName": "img_color_white",
+              "colorHex": "#FFFFFF"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
