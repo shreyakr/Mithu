@@ -21,6 +21,7 @@ import com.mithuseekho.ui.components.BouncyButton
 import com.mithuseekho.ui.components.MithuCharacter
 import com.mithuseekho.ui.home.HomeScreen
 import com.mithuseekho.ui.learn.LearnPhaseScreen
+import com.mithuseekho.ui.play.ispy.ISpyGameScreen
 import com.mithuseekho.ui.practice.PracticePhaseScreen
 import com.mithuseekho.ui.theme.CreamWhite
 import com.mithuseekho.ui.theme.MithuTypography
@@ -121,9 +122,8 @@ fun MithuNavGraph(
         ) { backStackEntry ->
             val lessonId = backStackEntry.arguments?.getString(ARG_LESSON_ID)
                 ?: return@composable
-            PlaceholderScreen(
-                title = "I Spy: $lessonId",
-                onNext = {
+            ISpyGameScreen(
+                onGameComplete = {
                     navController.navigate(MithuRoutes.ColorSortGame.createRoute(lessonId)) {
                         popUpTo(MithuRoutes.ISpyGame.route) { inclusive = true }
                     }
