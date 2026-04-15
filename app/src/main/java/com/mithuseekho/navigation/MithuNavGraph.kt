@@ -21,9 +21,14 @@ import com.mithuseekho.ui.components.BouncyButton
 import com.mithuseekho.ui.components.MithuCharacter
 import com.mithuseekho.ui.home.HomeScreen
 import com.mithuseekho.ui.learn.LearnPhaseScreen
+import com.mithuseekho.ui.parent.ParentDashboardScreen
+import com.mithuseekho.ui.play.GameCompleteScreen
 import com.mithuseekho.ui.play.colorsort.ColorSortGameScreen
 import com.mithuseekho.ui.play.ispy.ISpyGameScreen
 import com.mithuseekho.ui.practice.PracticePhaseScreen
+import com.mithuseekho.ui.ritual.ClosingRitualScreen
+import com.mithuseekho.ui.ritual.OpeningRitualScreen
+import com.mithuseekho.ui.stickerbook.StickerBookScreen
 import com.mithuseekho.ui.theme.CreamWhite
 import com.mithuseekho.ui.theme.MithuTypography
 
@@ -73,10 +78,9 @@ fun MithuNavGraph(
         ) { backStackEntry ->
             val lessonId = backStackEntry.arguments?.getString(ARG_LESSON_ID)
                 ?: return@composable
-            // Placeholder — will be implemented in Task 11
-            PlaceholderScreen(
-                title = "Opening Ritual",
-                onNext = {
+            OpeningRitualScreen(
+                lessonId = lessonId,
+                onRitualComplete = {
                     navController.navigate(MithuRoutes.LearnPhase.createRoute(lessonId)) {
                         popUpTo(MithuRoutes.OpeningRitual.route) { inclusive = true }
                     }
@@ -155,9 +159,8 @@ fun MithuNavGraph(
         ) { backStackEntry ->
             val lessonId = backStackEntry.arguments?.getString(ARG_LESSON_ID)
                 ?: return@composable
-            PlaceholderScreen(
-                title = "Game Complete!",
-                onNext = {
+            GameCompleteScreen(
+                onGameCompleteFinished = {
                     navController.navigate(MithuRoutes.ClosingRitual.createRoute(lessonId)) {
                         popUpTo(MithuRoutes.GameComplete.route) { inclusive = true }
                     }
@@ -169,11 +172,12 @@ fun MithuNavGraph(
         composable(
             route = MithuRoutes.ClosingRitual.route,
             arguments = listOf(navArgument(ARG_LESSON_ID) { type = NavType.StringType })
-        ) {
-            // Placeholder — will be implemented in Task 11
-            PlaceholderScreen(
-                title = "Closing Ritual",
-                onNext = {
+        ) { backStackEntry ->
+            val lessonId = backStackEntry.arguments?.getString(ARG_LESSON_ID)
+                ?: return@composable
+            ClosingRitualScreen(
+                lessonId = lessonId,
+                onRitualComplete = {
                     navController.navigate(MithuRoutes.Home.route) {
                         popUpTo(MithuRoutes.Home.route) { inclusive = true }
                     }
@@ -183,18 +187,12 @@ fun MithuNavGraph(
 
         // -- Sticker Book ---------------------------------------------------------
         composable(MithuRoutes.StickerBook.route) {
-            PlaceholderScreen(
-                title = "Sticker Book",
-                onNext = { navController.popBackStack() }
-            )
+            StickerBookScreen(onBack = { navController.popBackStack() })
         }
 
         // -- Parent Dashboard -----------------------------------------------------
         composable(MithuRoutes.ParentDashboard.route) {
-            PlaceholderScreen(
-                title = "Parent Dashboard",
-                onNext = { navController.popBackStack() }
-            )
+            ParentDashboardScreen(onBack = { navController.popBackStack() })
         }
     }
 }
